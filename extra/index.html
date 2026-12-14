@@ -43,6 +43,8 @@ h2{font-size:24px;color:#5a070b;margin:22px 4px 12px;border-bottom:2px solid #e2
 @media (orientation:portrait){#palco{flex-direction:column;padding:16px 20px}#palco .foto{flex:none;width:100%;height:66%}#palco .t{font-size:40px}#palco .d{font-size:24px}}
 #marcas{color:#fbf3e2;text-decoration:none;border:2px solid #d9a21b;background:#d9a21b;font-weight:bold;font-size:15px;padding:8px 14px;border-radius:30px;white-space:nowrap}
 #tela-cheia{background:transparent;border:2px solid rgba(251,243,226,.5);color:#fbf3e2;font-size:15px;padding:8px 14px;border-radius:30px;white-space:nowrap}
+.mini.fam{grid-column:1/-1}.mini.fam .f{height:62vh;padding:14px}.mini.fam .f img{width:auto;height:100%;max-width:100%;object-fit:contain;border-radius:14px}.mini.fam .n{font-size:26px;padding-top:12px}.mini.fam .d2{text-align:center;color:#5b4636;font-size:17px;margin:-4px 20px 10px}.mini.fam .e{font-size:19px}.mini.fam .s{font-size:16px;padding:6px 14px}
+@media (orientation:portrait){.mini.fam .f{height:auto}.mini.fam .f img{width:100%;height:auto;max-height:70vh}}
 #palco .foto img{cursor:zoom-in}#palco .lupa{position:absolute;bottom:14px;right:14px;background:rgba(142,16,22,.85);color:#fff;font-size:15px;padding:7px 14px;border-radius:20px;pointer-events:none}
 #zoom{position:fixed;inset:0;background:#111;z-index:9;display:none;overflow:hidden;touch-action:none}#zoom.on{display:block}
 #zoom img{position:absolute;left:50%;top:50%;max-width:100vw;max-height:100vh;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none}
@@ -61,7 +63,7 @@ const secs=[...new Set(I.map(i=>i.sec))];
 const lista=document.getElementById('lista'), abas=document.getElementById('abas');
 let html='', ult='';
 I.forEach((it,k)=>{ if(it.grupo!==ult){ if(ult) html+='</div>'; html+='<h2 class="serif" data-sec="'+it.sec+'">'+it.grupo+'</h2><div class="grade">'; ult=it.grupo; }
-  html+='<div class="mini'+(it.larga?' larga':'')+'" data-k="'+k+'"><div class="f"><img src="'+it.img+'" loading="lazy"></div><div class="n">'+it.nome+'</div>'+(it.emb?'<div class="e">'+it.emb+'</div>':'')+(it.selo?'<div class="s">'+it.selo+'</div>':'')+'</div>'; });
+  const fam=it.grupo==='A Linha Completa'||it.grupo==='Promoção'; html+='<div class="mini'+(fam?' fam':(it.larga?' larga':''))+'" data-k="'+k+'"><div class="f"><img src="'+it.img+'" loading="lazy"></div><div class="n">'+it.nome+'</div>'+(fam&&it.det?'<div class="d2">'+it.det+'</div>':'')+(it.emb?'<div class="e">'+it.emb+'</div>':'')+(it.selo?'<div class="s">'+it.selo+'</div>':'')+'</div>'; });
 lista.innerHTML=html+'</div>';
 abas.innerHTML=secs.map(s=>'<button data-s="'+s+'">'+s+'</button>').join('');
 abas.onclick=e=>{const s=e.target.dataset.s; if(!s) return; const h=lista.querySelector('h2[data-sec="'+s+'"]'); lista.scrollTo({top:h.offsetTop-10,behavior:'smooth'});};
